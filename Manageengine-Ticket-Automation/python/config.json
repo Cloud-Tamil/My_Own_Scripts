@@ -1,0 +1,123 @@
+{
+  "environment": {
+    "instance_url": "https://iassure.3i-infotech.com",
+    "api_version": "v3",
+    "accept_header": "application/vnd.manageengine.sdp.v3+json",
+    "auth_token_env_var": "SDP_API_TOKEN",
+    "allow_untrusted_ssl": false
+  },
+  "http": {
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "initial_retry_delay_sec": 2,
+    "retryable_status_codes": [429, 502, 503, 504],
+    "retry_non_idempotent": false
+  },
+  "endpoints": {
+    "requests": "/api/v3/requests",
+    "request_by_id": "/api/v3/requests/{ticket_id}",
+    "worklogs": "/api/v3/requests/{ticket_id}/worklogs",
+    "resolutions": "/api/v3/requests/{ticket_id}/resolutions",
+    "close_request": "/api/v3/requests/{ticket_id}/close",
+    "users": "/api/v3/users",
+    "technicians": "/api/v3/technicians",
+    "accounts": "/api/v3/accounts",
+    "request_notes": "/api/v3/requests/{ticket_id}/notes",
+    "use_inline_resolution": false,
+    "use_status_update_close": false
+  },
+  "operations": {
+    "allowed_operations": [
+      "CREATE",
+      "UPDATE_DESCRIPTION",
+      "ADD_WORKLOG",
+      "ON_HOLD",
+      "UPDATE_RESOLUTION",
+      "RESOLVE",
+      "CLOSE"
+    ],
+    "on_hold_status_name": "On Hold",
+    "resolved_status_name": "Resolved",
+    "closed_status_name": "Closed",
+    "default_closure_code": "Success",
+    "require_account_for_create": false,
+    "auto_write_back_ticket_id": true,
+    "require_resolution_before_close": true,
+    "require_approval_for_resolve": true,
+    "require_approval_for_close": true,
+    "prevent_duplicate_create": true,
+    "duplicate_lookback_hours": 24,
+    "include_account_in_create": true,
+    "requester_identifier_preference": "email_first",
+    "include_worklog_technician": true,
+    "resolve_technician_by_lookup": true,
+    "resolve_account_by_lookup": true,
+    "fallback_create_unassigned_on_invalid_technician": true,
+    "udf_field_map": {
+      "environment": "",
+      "root_cause": "",
+      "resolved_by": ""
+    }
+  },
+  "paths": {
+    "default_excel_file": "MyTickets.xlsx",
+    "windows_input_directory": "C:\\Users\\1003795\\Downloads\\Ticket_Tracker",
+    "output_directory": "output",
+    "extracted_directory": "extracted",
+    "log_directory": "logs",
+    "lock_file": "output/execution.lock",
+    "idempotency_ledger": "output/idempotency-ledger.json"
+  },
+  "logging": {
+    "minimum_level": "INFO",
+    "write_to_console": true,
+    "write_to_jsonl": true,
+    "retention_days": 30,
+    "redact_fields": [
+      "authtoken",
+      "Authorization",
+      "SDP_API_TOKEN",
+      "SDP_IIS_TRIGGER_KEY",
+      "Password",
+      "Secret",
+      "Requester_Email"
+    ]
+  },
+  "excel_column_map": {
+    "serial_no": "S.No",
+    "operation": "Operation",
+    "account": "Account",
+    "ticket_id": "Ticket_ID",
+    "created_datetime": ["Created Date & Time", "Created Date"],
+    "requester": "Requester",
+    "requester_email": "Requester_Email",
+    "group": "Group",
+    "mode": "Mode",
+    "category": "Category",
+    "subcategory": "Subcategory",
+    "item": "Item",
+    "site": "Site",
+    "priority": "Priority",
+    "subject": "Subject",
+    "description": "Description",
+    "environment": "Environment",
+    "technician": "Technician",
+    "worklog_description": "Worklog_Description",
+    "worklog_time": "Worklog_Time",
+    "worklog_added_by": ["Worklog added by", "Worklog_Added_By", "Worklog Added By"],
+    "worklog_start_end_time": ["Worklog_Start and End Time", "Worklog Start and End Time", "Worklog_Start_End_Time", "Worklog Start & End Time"],
+    "worklog_start_time": ["Worklog_Start_Time", "Worklog Start Time"],
+    "worklog_end_time": ["Worklog_End_Time", "Worklog End Time"],
+    "on_hold_reason": "OnHold_Reason",
+    "status": "Status",
+    "root_cause": "Root Cause",
+    "resolved_by": "Ticket Resolved By",
+    "resolution": "Resolution",
+    "resolved_datetime": "Resolved Date & Time",
+    "closure_code": "Closure_Code",
+    "closure_comments": ["Closure_Comments", "status_change_comments"],
+    "closed_datetime": "Closed Date & Time",
+    "approval_flag": "Approved",
+    "row_check": "Row Check (auto)"
+  }
+}
