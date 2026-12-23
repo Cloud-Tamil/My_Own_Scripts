@@ -29,9 +29,9 @@ $MemCriticalPercent  = 90     # P2 Critical when Memory >= 90%
 $EnableEmailAlerts = $true
 $SmtpServer        = "smtp.office365.com"
 $SmtpPort          = 587
-$MailFrom          = ""    # Authenticated Office 365 mailbox
-$MailTo            = ""   # Alert recipient (supports comma-separated list)
-$MailCc            = ""                                 # Optional CC recipient(s)
+$MailFrom          = "tamilselvan.m@3i-infotech.com"    # Authenticated Office 365 mailbox
+$MailTo            = "gcc.cloudadmins@3i-infotech.com"   # Alert recipient (supports comma-separated list)
+$MailCc            = "shankar.ananth@3i-infotech.com"                                 # Optional CC recipient(s)
 $SmtpUser          = "tamilselvan.m@3i-infotech.com"
 
 # ---------- ManageEngine ServiceDesk Plus (SDP / SDP MSP) API v3 ----------
