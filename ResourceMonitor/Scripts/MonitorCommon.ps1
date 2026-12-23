@@ -197,6 +197,13 @@ function Send-AlertEmail {
     }
 }
 
+function Get-EffectiveProjectName {
+    param([string]$Override = "")
+    if (-not [string]::IsNullOrWhiteSpace($Override)) { return $Override.Trim() }
+    if (-not [string]::IsNullOrWhiteSpace($ProjectName)) { return $ProjectName.Trim() }
+    return ""
+}
+
 function Format-AlertEmailBody {
     param(
         [string]$ServerName,
@@ -206,9 +213,11 @@ function Format-AlertEmailBody {
         [string]$CurrentValue,
         [string]$Threshold,
         [string]$DetectionTime,
-        [string]$TicketId = ""
+        [string]$TicketId = "",
+        [string]$Project = ""
     )
 
+    $effProj = Get-EffectiveProjectName -Override $Project
     $eServer = [System.Web.HttpUtility]::HtmlEncode($ServerName)
     $eIp     = [System.Web.HttpUtility]::HtmlEncode($IPAddress)
     $eType   = [System.Web.HttpUtility]::HtmlEncode($AlertType)
@@ -216,6 +225,14 @@ function Format-AlertEmailBody {
     $eVal    = [System.Web.HttpUtility]::HtmlEncode($CurrentValue)
     $eThresh = [System.Web.HttpUtility]::HtmlEncode($Threshold)
     $eTime   = [System.Web.HttpUtility]::HtmlEncode($DetectionTime)
+
+    $introProject = ""
+    $projectLine  = ""
+    if (-not [string]::IsNullOrWhiteSpace($effProj)) {
+        $eProj = [System.Web.HttpUtility]::HtmlEncode($effProj)
+        $introProject = " for project <b>$eProj</b>"
+        $projectLine  = "<li><b>Project Name:</b> $eProj</li>"
+    }
 
     $ticketLine = ""
     if (-not [string]::IsNullOrWhiteSpace($TicketId)) {
@@ -228,10 +245,11 @@ function Format-AlertEmailBody {
 <body style="font-family:Arial,sans-serif;font-size:14px;color:#222222;line-height:1.5;">
 <p>Dear Team,</p>
 
-<p>The monitoring system has detected a <b>$eType</b> alert on the server.</p>
+<p>The monitoring system has detected a <b>$eType</b> alert on the server$introProject.</p>
 
 <p><b>Alert Details:</b></p>
 <ul>
+$projectLine
 <li><b>Server Name:</b> $eServer</li>
 <li><b>IP Address:</b> $eIp</li>
 <li><b>Alert Type:</b> $eType</li>
@@ -257,9 +275,11 @@ function Format-RecoveryEmailBody {
         [string]$Threshold,
         [string]$RecoveryTime,
         [string]$TicketId,
-        [bool]$AutoClosed = $false
+        [bool]$AutoClosed = $false,
+        [string]$Project = ""
     )
 
+    $effProj = Get-EffectiveProjectName -Override $Project
     $eServer = [System.Web.HttpUtility]::HtmlEncode($ServerName)
     $eIp     = [System.Web.HttpUtility]::HtmlEncode($IPAddress)
     $eType   = [System.Web.HttpUtility]::HtmlEncode($AlertType)
@@ -267,6 +287,14 @@ function Format-RecoveryEmailBody {
     $eThresh = [System.Web.HttpUtility]::HtmlEncode($Threshold)
     $eTime   = [System.Web.HttpUtility]::HtmlEncode($RecoveryTime)
     $eTicket = [System.Web.HttpUtility]::HtmlEncode($TicketId)
+
+    $introProject = ""
+    $projectLine  = ""
+    if (-not [string]::IsNullOrWhiteSpace($effProj)) {
+        $eProj = [System.Web.HttpUtility]::HtmlEncode($effProj)
+        $introProject = " for project <b>$eProj</b>"
+        $projectLine  = "<li><b>Project Name:</b> $eProj</li>"
+    }
 
     $statusNote = if ($AutoClosed) {
         "#$eTicket (Resolved &amp; Closed)"
@@ -284,10 +312,11 @@ function Format-RecoveryEmailBody {
 <body style="font-family:Arial,sans-serif;font-size:14px;color:#222222;line-height:1.5;">
 <p>Dear Team,</p>
 
-<p>The previously detected alert on the server has returned to a normal state.</p>
+<p>The previously detected alert on the server$introProject has returned to a normal state.</p>
 
 <p><b>Recovery Details:</b></p>
 <ul>
+$projectLine
 <li><b>Server Name:</b> $eServer</li>
 <li><b>IP Address:</b> $eIp</li>
 <li><b>Alert Type:</b> $eType</li>
