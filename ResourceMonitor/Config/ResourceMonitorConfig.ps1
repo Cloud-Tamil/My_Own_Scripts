@@ -15,20 +15,23 @@ foreach ($dir in @($ScriptsDir, $StateDir, $SecretsDir)) {
     }
 }
 
+# ---------- Project Identification ----------
+$ProjectName         = "J&B"   # Shown in all alert/recovery emails, subjects, and ManageEngine tickets (leave "" to omit)
+
 # ---------- Thresholds ----------
 $DiskFreeThresholdGB = 2      # Critical alert when Free Space < 2 GB
-$CpuWarningPercent   = 80     # P2 Warning when CPU >= 80%
-$CpuCriticalPercent  = 90     # P1 Critical when CPU >= 90%
-$MemWarningPercent   = 80     # P2 Warning when Memory >= 80%
-$MemCriticalPercent  = 90     # P1 Critical when Memory >= 90%
+$CpuWarningPercent   = 80     # P3 Warning when CPU >= 80%
+$CpuCriticalPercent  = 90     # P2 Critical when CPU >= 90%
+$MemWarningPercent   = 80     # P3 Warning when Memory >= 80%
+$MemCriticalPercent  = 90     # P2 Critical when Memory >= 90%
 
 # ---------- Email Alert Configuration (Notification Only - Not Ticket Creation) ----------
 $EnableEmailAlerts = $true
 $SmtpServer        = "smtp.office365.com"
 $SmtpPort          = 587
-$MailFrom          = "tamilselvan.m@3i-infotech.com"     # Authenticated Office 365 mailbox
-$MailTo            = "gcc.cloudadmins@3i-infotech.com"   # Alert recipient (supports comma-separated list)
-$MailCc            = "shankar.ananth@3i-infotech.com"    # Optional CC recipient(s)
+$MailFrom          = ""    # Authenticated Office 365 mailbox
+$MailTo            = ""   # Alert recipient (supports comma-separated list)
+$MailCc            = ""                                 # Optional CC recipient(s)
 $SmtpUser          = "tamilselvan.m@3i-infotech.com"
 
 # ---------- ManageEngine ServiceDesk Plus (SDP / SDP MSP) API v3 ----------
@@ -36,7 +39,7 @@ $MEServerURL       = "https://iassure.3i-infotech.com"
 $MEAccount         = "J&B Medical"                      # SDP MSP Account name (tickets are restricted strictly to this Account)
 $MEAccountId       = ""                                 # Optional: exact SDP MSP numeric Account ID (auto-resolved from $MEAccount)
 $MERequesterEmail  = "tamilselvan.m@3i-infotech.com"   # Auto-resolved to SDP user ID; falls back if not found
-$MERequesterName   = ""                                 # Optional: exact SDP Requester display name (overrides email lookup)
+$MERequesterName   = "Tamilselvan.M"                                 # Optional: exact SDP Requester display name (overrides email lookup)
 $MERequesterId     = ""                                 # Optional: exact SDP numeric Requester ID (highest priority)
 
 # Template & Field Mappings (must match exact names in your SDP portal; leave "" to omit)
@@ -50,8 +53,8 @@ $MEGroup           = "Cloud"
 $MESite            = "Common Site"
 
 # Priority Names
-$MEPriorityWarn    = "P2"
-$MEPriorityCrit    = "P1"
+$MEPriorityWarn    = "P3"
+$MEPriorityCrit    = "P2"
 
 # Status Names & On-Hold Comment
 $MEStatusOpen      = "Open"
@@ -90,8 +93,8 @@ $SecretsFile       = Join-Path $SecretsDir "secrets.clixml"
 # Recommended: Run Migrate-And-Setup.ps1 to store encrypted credentials in Secrets\secrets.clixml,
 # or set the ME_API_KEY and SMTP_APP_PASSWORD environment variables on the server.
 # Optional local fallback (keep empty in shared/source copies; only fill locally on the server):
-$LocalMEApiKey        = "C5554B70-117B-4A1E-B5FE-953744309073"   # <-- Or set $env:ME_API_KEY / Secrets\secrets.clixml
-$LocalSmtpAppPassword = "whhwsykxldmvscqb"   # <-- Or set $env:SMTP_APP_PASSWORD / Secrets\secrets.clixml
+$LocalMEApiKey        = ""   # <-- Or set $env:ME_API_KEY / Secrets\secrets.clixml
+$LocalSmtpAppPassword = ""   # <-- Or set $env:SMTP_APP_PASSWORD / Secrets\secrets.clixml
 
 $SecretsJsonFile = Join-Path $SecretsDir "secrets.json"
 $AesKeyFile      = Join-Path $SecretsDir "aes.key"
