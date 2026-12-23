@@ -63,6 +63,7 @@ On Windows Server, permanent background monitoring runs in **Task Scheduler (`ta
 
 ### Step 2: Confirm Settings in `Config\ResourceMonitorConfig.ps1`
 Open `C:\ResourceMonitor\Config\ResourceMonitorConfig.ps1` and verify:
+- `$ProjectName = "J&B"` (included in all alert/recovery email subjects, bodies, and ManageEngine tickets)
 - Production thresholds are restored:
   - `$DiskFreeThresholdGB = 2`
   - `$CpuWarningPercent = 80`, `$CpuCriticalPercent = 90`
